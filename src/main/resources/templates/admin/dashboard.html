@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Admin - PetShop Rừng Xanh</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --col-deep-black: #051F20; --col-dark-teal: #0B2B26; --col-teal: #163832;
+            --col-primary: #235347; --col-sage: #8EB69B; --col-mint: #DAF1DE;
+        }
+        body { background-color: var(--col-mint); font-family: 'Segoe UI', sans-serif; }
+        .header { background-color: var(--col-dark-teal); color: white; padding: 30px 0; border-bottom: 5px solid var(--col-sage); }
+        .menu-card {
+            background: white; border: 1px solid var(--col-sage); border-radius: 20px;
+            transition: 0.3s; cursor: pointer; text-decoration: none; color: var(--col-deep-black);
+            display: flex; flex-direction: column; align-items: center; padding: 40px;
+        }
+        .menu-card:hover {
+            transform: translateY(-10px); box-shadow: 0 15px 30px rgba(5, 31, 32, 0.2);
+            background-color: var(--col-teal); color: white;
+        }
+        .menu-card i { font-size: 3rem; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="header text-center shadow">
+    <h1 class="fw-bold"><i class="bi bi-gear-fill"></i> HỆ THỐNG QUẢN TRỊ</h1>
+    <p class="m-0 text-uppercase small" style="color: var(--col-sage)">Chào mừng quay trở lại, Admin</p>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <a href="/admin/products" class="menu-card shadow-sm">
+                <i class="bi bi-dog"></i>
+                <h4 class="fw-bold">THÚ CƯNG</h4>
+                <p class="small text-center">Thêm mới, chỉnh sửa hoặc xóa thú cưng trong shop</p>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="/admin/orders" class="menu-card shadow-sm">
+                <i class="bi bi-cart-check"></i>
+                <h4 class="fw-bold">ĐƠN HÀNG</h4>
+                <p class="small text-center">Xem danh sách đơn hàng và duyệt trạng thái</p>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="/admin/users" class="menu-card shadow-sm">
+                <i class="bi bi-people"></i>
+                <h4 class="fw-bold">NGƯỜI DÙNG</h4>
+                <p class="small text-center">Quản lý tài khoản khách hàng và phân quyền</p>
+            </a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

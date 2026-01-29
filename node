@@ -1,0 +1,1 @@
+PS C:\petshop\petshop>  c:; cd 'c:\petshop\petshop'; & 'C:\Program Files\Java\jdk-17\bin\java.exe' '@C:\Users\Win\AppData\Local\Temp\cp_4vev2fnfb15ukcff8gtcjf2sd.argfile' 'com.petshop.website.PetshopApplication' 

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Giỏ hàng - PetShop Rừng Xanh</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --col-dark-teal: #0B2B26;
+            --col-primary: #235347;
+            --col-mint: #DAF1DE;
+        }
+        body { background-color: var(--col-mint); font-family: 'Segoe UI', sans-serif; }
+        
+        .cart-wrapper {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(11, 43, 38, 0.1);
+            margin-top: 50px;
+        }
+
+        .table thead {
+            background-color: var(--col-primary);
+            color: white;
+        }
+
+        .product-img-cart {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .qty-input {
+            width: 60px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .btn-update {
+            color: var(--col-primary);
+            font-size: 1.2rem;
+            text-decoration: none;
+        }
+
+        .total-section {
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .btn-checkout {
+            background-color: var(--col-primary);
+            color: white;
+            border-radius: 12px;
+            padding: 15px;
+            font-weight: bold;
+            width: 100%;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-checkout:hover {
+            background-color: var(--col-dark-teal);
+            color: white;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mb-5">
+    <div class="cart-wrapper">
+        <h2 class="fw-bold mb-4" style="color: var(--col-primary)">
+            <i class="bi bi-cart-check-fill"></i> Giỏ hàng của bạn
+        </h2>
+
+        <div th:if="${#lists.isEmpty(cartItems)}" class="text-center py-5">
+            <img src="https://cdn-icons-png.flaticon.com/512/11329/11329073.png" width="150" class="mb-3">
+            <h4>Giỏ hàng đang trống!</h4>
+            <p class="text-muted">Hãy tìm cho mình một người bạn nhỏ ngay nhé.</p>
+            <a href="/" class="btn btn-success px-4 py-2 mt-2">Quay lại cửa hàng</a>
+        </div>
+
+        <div th:if="${not #lists.isEmpty(cartItems)}">
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th class="ps-3" style="border-radius: 15px 0 0 0">Sản phẩm</th>
+                            <th>Giá</th>
+                            <th>Số lượng</th>
+                            <th>Tổng</th>
+                            <th class="text-center" style="border-radius: 0 15px 0 0">Xóa</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="item : ${cartItems}">
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img th:src="${item.product.image}" class="product-img-cart me-3" 
+                                         onerror="this.src='https://via.placeholder.com/100?text=Pet'">
+                                    <span class="fw-bold" th:text="${item.product.name}">Husky</span>
+                                </div>
+                            </td>
+                            <td th:text="${#numbers.formatDecimal(item.product.price, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <input type="text" class="qty-input" th:value="${item.quantity}" readonly>
+                                </div>
+                            </td>
+                            <td class="fw-bold text-success" 
+                                th:text="${#numbers.formatDecimal(item.product.price * item.quantity, 0, 'COMMA', 0, 'POINT')} + ' đ'">
+                            </td>
+                            <td class="text-center">
+                                <a th:href="@{/cart/remove/{id}(id=${item.product.id})}" 
+                                   class="text-danger fs-4" onclick="return confirm('Xóa khỏi giỏ hàng?')">
+                                    <i class="bi bi-x-circle-fill"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-md-7">
+                    <a href="/" class="btn btn-outline-dark">
+                        <i class="bi bi-arrow-left"></i> Tiếp tục chọn thú cưng
+                    </a>
+                </div>
+                <div class="col-md-5">
+                    <div class="total-section shadow-sm">
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-muted">Tạm tính:</span>
+                            <span class="fw-bold" th:text="${#numbers.formatDecimal(totalPrice, 0, 'COMMA', 0, 'POINT')} + ' đ'"></span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-4 pb-3 border-bottom">
+                            <span class="h5 fw-bold">Tổng cộng:</span>
+                            <span class="h4 fw-bold text-danger" th:text="${#numbers.formatDecimal(totalPrice, 0, 'COMMA', 0, 'POINT')} + ' đ'"></span>
+                        </div>
+                        <a href="/checkout" class="btn btn-checkout shadow text-decoration-none text-center d-block">
+                            TIẾN HÀNH THANH TOÁN
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

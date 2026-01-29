@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng nhập - Java Pet Shop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        /* --- BẢNG MÀU ĐỒNG BỘ --- */
+        :root {
+            --col-deep-black: #051F20;
+            --col-dark-teal:  #0B2B26;
+            --col-teal:       #163832;
+            --col-primary:    #235347;  /* Xanh lá đậm */
+            --col-sage:       #8EB69B;  /* Xanh xám */
+            --col-mint:       #DAF1DE;  /* Nền sáng */
+        }
+
+        body {
+            background-color: var(--col-mint);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(5, 31, 32, 0.15);
+            overflow: hidden;
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid var(--col-sage);
+        }
+
+        .login-header {
+            background-color: var(--col-dark-teal);
+            color: var(--col-mint);
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .login-body {
+            padding: 40px;
+        }
+
+        .form-control {
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 12px;
+            transition: all 0.3s;
+        }
+        .form-control:focus {
+            border-color: var(--col-primary);
+            box-shadow: none;
+        }
+
+        /* Nút Đăng nhập (Màu chính) */
+        .btn-login {
+            background-color: var(--col-primary);
+            color: white;
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: bold;
+            width: 100%;
+            border: none;
+            transition: all 0.3s;
+        }
+        .btn-login:hover {
+            background-color: var(--col-deep-black);
+            color: var(--col-sage);
+            transform: translateY(-2px);
+        }
+
+        /* Nút Đăng ký (Viền màu) */
+        .btn-register-outline {
+            border: 2px solid var(--col-primary);
+            color: var(--col-primary);
+            border-radius: 10px;
+            padding: 10px;
+            font-weight: 600;
+            width: 100%;
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .btn-register-outline:hover {
+            background-color: var(--col-primary);
+            color: white;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 20px 0;
+            color: var(--col-teal);
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #ddd;
+        }
+        .divider span {
+            padding: 0 10px;
+            font-size: 0.9rem;
+        }
+
+        .link-home {
+            color: var(--col-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .link-home:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="d-flex justify-content-center">
+        <div class="login-card">
+            <div class="login-header">
+                <h3 class="fw-bold mb-0">🌿 ĐĂNG NHẬP</h3>
+                <small>Chào mừng bạn trở lại Pet Shop</small>
+            </div>
+
+            <div class="login-body">
+                
+                <div th:if="${param.error}" class="alert alert-danger text-center rounded-3">
+                    ❌ Sai tài khoản hoặc mật khẩu!
+                </div>
+                <div th:if="${param.logout}" class="alert alert-success text-center rounded-3">
+                    👋 Đã đăng xuất thành công.
+                </div>
+
+                <form th:action="@{/login}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold" style="color: var(--col-teal);">Tên đăng nhập</label>
+                        <input type="text" name="username" class="form-control" placeholder="Nhập username..." required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold" style="color: var(--col-teal);">Mật khẩu</label>
+                        <input type="password" name="password" class="form-control" placeholder="Nhập password..." required>
+                    </div>
+
+                    <button type="submit" class="btn btn-login mb-3">
+                        ĐĂNG NHẬP
+                    </button>
+                </form>
+
+                <div class="divider">
+                    <span>Hoặc nếu chưa có tài khoản</span>
+                </div>
+
+                <a href="/register" class="btn btn-register-outline mb-3">
+                    TẠO TÀI KHOẢN MỚI
+                </a>
+
+                <div class="text-center mt-3">
+                    <a href="/" class="link-home">← Quay về trang chủ</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
